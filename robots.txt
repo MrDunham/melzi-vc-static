@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /titan-talks/
+Disallow: /titans-forum/
+
+Sitemap: https://www.melzi.vc/sitemap.xml

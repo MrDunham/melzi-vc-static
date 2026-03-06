@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: melzi-vc-static
+    runtime: static
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
+    routes:
+      - type: rewrite
+        source: /book-recommendations
+        destination: /book-recommendations/
+      - type: rewrite
+        source: /titan-talks
+        destination: /titan-talks/
+      - type: rewrite
+        source: /titans-forum
+        destination: /titans-forum/
+      - type: rewrite
+        source: /titans-forum/8ifw4uajgz61xk5yf15gy73oufske5
+        destination: /titans-forum/8ifw4uajgz61xk5yf15gy73oufske5/
+      - type: rewrite
+        source: /titans-forum/titans-of-capital-xejyb-ypp2c
+        destination: /titans-forum/titans-of-capital-xejyb-ypp2c/
+      - type: rewrite
+        source: /titans-forum/titans-of-capital-xejyb
+        destination: /titans-forum/titans-of-capital-xejyb/
+      - type: rewrite
+        source: /**
+        destination: /404.html
