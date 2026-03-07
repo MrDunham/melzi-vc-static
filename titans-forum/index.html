@@ -4,194 +4,865 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Titans' Forum — Melzi Ventures</title>
-  <meta name="description" content="Meet fellow leaders at invite-only, private virtual events.">
+  <meta name="description" content="Where the world's most extraordinary minds convene. Invite-only virtual roundtables for elite leaders.">
   <meta name="robots" content="noindex,nofollow">
   <link rel="icon" href="../favicon.ico">
   <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ── Titans' Forum Page Overrides ── */
+    :root {
+      --tf-bg: #430425;
+      --tf-bg-elevated: #32031c;
+      --tf-glass: rgba(255,255,255,0.035);
+      --tf-text: #f0d2ae;
+      --tf-text-muted: rgba(240,210,174,0.6);
+      --tf-gold: #dfaa74;
+      --tf-gold-bright: #e8bc8f;
+      --tf-gold-glow: rgba(223,170,116,0.16);
+      --tf-wine: #430425;
+      --tf-wine-deep: #32031c;
+      --tf-border: rgba(223,170,116,0.14);
+      --tf-section-pad: clamp(4rem, 10vw, 8rem);
+    }
+
+    body {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(223,170,116,0.12), transparent),
+        radial-gradient(ellipse 60% 40% at 20% 100%, rgba(67,4,37,0.2), transparent),
+        linear-gradient(180deg, #5a0534 0%, var(--tf-bg) 35%, #242424 100%);
+      color: var(--tf-text);
+    }
+
+    /* ── Hero ── */
+    .tf-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 70vh;
+      padding: clamp(4rem, 12vw, 10rem) 1rem clamp(3rem, 8vw, 6rem);
+      position: relative;
+    }
+
+    .tf-hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(223,170,116,0.14) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .tf-hero > * { position: relative; z-index: 1; }
+
+    .tf-hero h1 {
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      max-width: 14em;
+      margin: 0 auto;
+    }
+
+    .tf-hero-sub {
+      margin-top: 1.5rem;
+      font-size: clamp(1.05rem, 2vw, 1.25rem);
+      color: var(--tf-text-muted);
+      max-width: 34em;
+      line-height: 1.65;
+    }
+
+    /* ── Decorative Divider ── */
+    .tf-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 1rem 0;
+    }
+
+    .tf-divider::before,
+    .tf-divider::after {
+      content: '';
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--tf-gold), transparent);
+    }
+
+    .tf-divider span {
+      color: var(--tf-gold);
+      font-size: 0.65rem;
+      line-height: 1;
+    }
+
+    /* ── Prestige Row ── */
+    .tf-prestige {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      padding: 0 1rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .tf-prestige-item {
+      text-align: center;
+      padding: 1.5rem 0.5rem;
+    }
+
+    .tf-prestige-value {
+      display: block;
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      font-weight: normal;
+      letter-spacing: -0.02em;
+      color: var(--tf-gold-bright);
+      line-height: 1.15;
+    }
+
+    .tf-prestige-label {
+      display: block;
+      margin-top: 0.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      color: var(--tf-text-muted);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    /* ── Previous Event Stats Row ── */
+    .tf-prev-event-label {
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .tf-prev-event-label span {
+      display: inline-block;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--tf-gold);
+      opacity: 0.7;
+    }
+
+    .tf-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      padding: 0 1rem;
+      max-width: 800px;
+      margin: 0 auto;
+      border: 1px solid var(--tf-border);
+      border-radius: 1.25rem;
+      background: var(--tf-glass);
+      backdrop-filter: blur(6px);
+    }
+
+    .tf-stat {
+      text-align: center;
+      padding: 1.25rem 0.5rem;
+    }
+
+    .tf-stat-number {
+      display: block;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: normal;
+      letter-spacing: -0.02em;
+      color: var(--tf-gold-bright);
+      line-height: 1.1;
+    }
+
+    .tf-stat-label {
+      display: block;
+      margin-top: 0.4rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      color: var(--tf-text-muted);
+      letter-spacing: 0.04em;
+      line-height: 1.4;
+    }
+
+    /* ── Sections ── */
+    .tf-section {
+      padding: var(--tf-section-pad) 0;
+    }
+
+    .tf-section-header {
+      text-align: center;
+      margin-bottom: clamp(2rem, 5vw, 3.5rem);
+    }
+
+    .tf-section-header .tf-eyebrow {
+      display: block;
+      color: var(--tf-gold);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .tf-section-header h2 {
+      font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+      line-height: 1.15;
+      max-width: 20em;
+      margin: 0 auto;
+    }
+
+    .tf-section-header p {
+      margin-top: 1rem;
+      color: var(--tf-text-muted);
+      max-width: 36em;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    /* ── Agenda ── */
+    .tf-agenda {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .tf-agenda-item {
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--tf-border);
+      border-radius: 1.25rem;
+      background: var(--tf-glass);
+      backdrop-filter: blur(6px);
+      text-align: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tf-agenda-item:hover {
+      border-color: rgba(201,168,76,0.25);
+      box-shadow: 0 8px 40px rgba(201,168,76,0.08);
+    }
+
+    .tf-agenda-time {
+      display: block;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--tf-gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .tf-agenda-item h3 {
+      font-size: 1.2rem;
+      line-height: 1.3;
+      margin-bottom: 0.75rem;
+    }
+
+    .tf-agenda-item p {
+      color: var(--tf-text-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    /* ── Category Chips ── */
+    .tf-categories {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .tf-category {
+      padding: 1.5rem 1.75rem;
+      border: 1px solid var(--tf-border);
+      border-radius: 1rem;
+      background: var(--tf-glass);
+      backdrop-filter: blur(6px);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tf-category:hover {
+      border-color: rgba(201,168,76,0.25);
+      box-shadow: 0 8px 40px rgba(201,168,76,0.08);
+    }
+
+    .tf-category h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+      color: var(--tf-gold-bright);
+    }
+
+    .tf-category p {
+      color: var(--tf-text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    /* ── Headshot Grid (upgraded) ── */
+    .tf-people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .tf-person {
+      border: 1px solid var(--tf-border);
+      border-radius: 1.25rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.015));
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    .tf-person:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: rgba(201,168,76,0.3);
+      box-shadow: 0 16px 48px rgba(201,168,76,0.12), 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .tf-person img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      object-position: center top;
+      border-bottom: 1px solid var(--tf-border);
+      filter: grayscale(15%) contrast(1.05);
+      transition: filter 0.35s ease;
+    }
+
+    .tf-person:hover img {
+      filter: grayscale(0%) contrast(1.08);
+    }
+
+    .tf-person-info {
+      padding: 1rem 1.1rem 1.2rem;
+    }
+
+    .tf-person-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.25rem;
+      line-height: 1.25;
+    }
+
+    .tf-person-info p {
+      color: var(--tf-text-muted);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* ── Pull Quote ── */
+    .tf-quote {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 5rem) 1.5rem;
+    }
+
+    .tf-quote blockquote {
+      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      line-height: 1.5;
+      font-style: italic;
+      color: var(--tf-text);
+      margin: 0;
+      position: relative;
+    }
+
+    .tf-quote blockquote::before {
+      content: '\201C';
+      position: absolute;
+      top: -0.35em;
+      left: -0.5em;
+      font-size: 3em;
+      color: var(--tf-gold);
+      opacity: 0.3;
+      font-style: normal;
+      line-height: 1;
+    }
+
+    .tf-quote cite {
+      display: block;
+      margin-top: 1.25rem;
+      font-style: normal;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: var(--tf-text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Topics ── */
+    .tf-topics {
+      display: grid;
+      gap: 1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .tf-topic {
+      padding: 1.25rem 1.5rem;
+      border-left: 2px solid var(--tf-gold);
+      background: var(--tf-glass);
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--tf-text-muted);
+      font-style: italic;
+    }
+
+    /* ── CTA / Closer ── */
+    .tf-closer {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 5rem) 1.5rem;
+    }
+
+    .tf-closer h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: 1rem;
+    }
+
+    .tf-closer p {
+      color: var(--tf-text-muted);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    /* ── Scroll Animations ── */
+    .tf-reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .tf-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger children */
+    .tf-stagger > .tf-reveal:nth-child(1) { transition-delay: 0s; }
+    .tf-stagger > .tf-reveal:nth-child(2) { transition-delay: 0.06s; }
+    .tf-stagger > .tf-reveal:nth-child(3) { transition-delay: 0.12s; }
+    .tf-stagger > .tf-reveal:nth-child(4) { transition-delay: 0.18s; }
+    .tf-stagger > .tf-reveal:nth-child(5) { transition-delay: 0.24s; }
+    .tf-stagger > .tf-reveal:nth-child(6) { transition-delay: 0.30s; }
+    .tf-stagger > .tf-reveal:nth-child(7) { transition-delay: 0.36s; }
+    .tf-stagger > .tf-reveal:nth-child(8) { transition-delay: 0.42s; }
+    .tf-stagger > .tf-reveal:nth-child(9) { transition-delay: 0.48s; }
+    .tf-stagger > .tf-reveal:nth-child(10) { transition-delay: 0.54s; }
+    .tf-stagger > .tf-reveal:nth-child(11) { transition-delay: 0.60s; }
+    .tf-stagger > .tf-reveal:nth-child(12) { transition-delay: 0.66s; }
+    .tf-stagger > .tf-reveal:nth-child(13) { transition-delay: 0.72s; }
+    .tf-stagger > .tf-reveal:nth-child(14) { transition-delay: 0.78s; }
+    .tf-stagger > .tf-reveal:nth-child(15) { transition-delay: 0.84s; }
+    .tf-stagger > .tf-reveal:nth-child(16) { transition-delay: 0.90s; }
+    .tf-stagger > .tf-reveal:nth-child(17) { transition-delay: 0.96s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 900px) {
+      .tf-agenda {
+        grid-template-columns: 1fr;
+        max-width: 500px;
+      }
+      .tf-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .tf-prestige {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .tf-hero { min-height: 60vh; }
+      .tf-categories {
+        grid-template-columns: 1fr;
+      }
+      .tf-stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .tf-prestige {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+      .tf-people-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+      }
+    }
+
+    /* ── Reduced Motion ── */
+    @media (prefers-reduced-motion: reduce) {
+      .tf-reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .tf-person,
+      .tf-agenda-item,
+      .tf-category {
+        transition: none;
+      }
+    }
+  </style>
 </head>
 <body>
   <div class="site-shell">
-    <main class="page stack">
-      <section class="page-intro">
-        <p class="eyebrow">Titans' Forum</p>
-        <h1 class="h2">Meet fellow leaders at invite-only, private virtual events.</h1>
-        <p>When you speak at an event, one of the best parts is meeting the other speakers.</p>
-        <p>So why not just have an event full of speakers?</p>
-        <p>The Titans’ Forum consists of small group roundtable discussions filled only with people who have (or could) speak at the most respected conferences in the world.</p>
-      </section>
 
-      <section class="card stack">
-        <h2 class="h3">Event Overview</h2>
-        <p class="meta">Format: 1 hour, virtual (Zoom) event</p>
-        <div class="stack">
-          <div>
-            <h3 class="h3">Typical Event Agenda</h3>
-            <ul class="list-clean">
-              <li>Living Legend Spotlight, first 15 minutes: At some Titans’ Forum events we kick off with 15 minutes spotlighting a true Living Legend. Legends are household names, such as world champion athletes, elite authors, brand name investors, etc.</li>
-              <li>The Forum, 40 minutes: Choose your topic room of 8–20 people, led by 1–4 experts</li>
-              <li>Radical Reciprocity, 30 minutes (optional): two rounds of being randomly paired with 3-4 other Titans where you’ll talk about your big 3 goals and offer to help each other. It’s the most valuable speed networking we’ve ever discovered.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-      <section class="card stack">
-        <h2 class="h3">Titans are leaders, such as:</h2>
-        <div class="grid grid--two">
-          <div>
-            <p><strong>Investors</strong></p>
-            <ul class="list-clean">
-              <li>Midas List Venture Capitalists</li>
-              <li>Family Office Executives</li>
-              <li>Fund LPs</li>
-            </ul>
-          </div>
-          <div>
-            <p><strong>Amplifiers</strong></p>
-            <ul class="list-clean">
-              <li>C Suite/executive leadership/board members at $1B+ businesses</li>
-              <li>Government officials</li>
-              <li>Celebrities/entertainers/sports pros</li>
-              <li>Foundation executives</li>
-            </ul>
-          </div>
-          <div>
-            <p><strong>Technologists</strong></p>
-            <ul class="list-clean">
-              <li>Startup Founders with well-financed, highly profitable, or large exited companies</li>
-              <li>Tech luminaries</li>
-            </ul>
-          </div>
-          <div>
-            <p><strong>And Ridiculously interesting people</strong></p>
-            <ul class="list-clean">
-              <li>TED Speakers</li>
-              <li>Grammy/Emmy/Tony winers</li>
-              <li>Radical super connectors</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+    <!-- ════ HERO ════ -->
+    <section class="tf-hero">
+      <h1>Where Extraordinary Minds Convene</h1>
+      <p class="tf-hero-sub">The Titans' Forum brings together the world's most accomplished leaders for intimate, virtual roundtable conversations. An event where every attendee could be the keynote.</p>
+    </section>
 
-      <section class="card stack">
-        <h2 class="h3">Living Legends</h2>
-        <div class="gallery-intro">
-          <p>At some Titans’ Forum events we kick off with a Living Legend Spotlight featuring people whose work and reputation carry far beyond a single industry.</p>
-        </div>
-        <div class="headshot-grid">
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/rick-barry.jpg" alt="Rick Barry">
-            <div class="headshot-card-body">
-              <h3 class="h3">Rick Barry</h3>
-              <p>NBA Hall of Fame</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/aloe-blacc.jpg" alt="Aloe Blacc">
-            <div class="headshot-card-body">
-              <h3 class="h3">Aloe Blacc</h3>
-              <p>Singer and songwriter</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/jason-feifer.webp" alt="Jason Feifer">
-            <div class="headshot-card-body">
-              <h3 class="h3">Jason Feifer</h3>
-              <p>Editor in Chief of Entrepreneur</p>
-            </div>
-          </article>
-        </div>
-      </section>
+    <!-- ════ PRESTIGE ROW ════ -->
+    <div class="tf-divider"><span>◆</span></div>
 
-      <section class="card stack">
-        <h2 class="h3">A few Titans</h2>
-        <div class="gallery-intro">
-          <p>A small sample of the kinds of founders, executives, investors, and operators who have joined Titans’ Forum conversations.</p>
+    <section class="tf-section" style="padding-top: 2rem; padding-bottom: 0;">
+      <div class="tf-prestige tf-stagger">
+        <div class="tf-prestige-item tf-reveal">
+          <span class="tf-prestige-value">Fortune 15</span>
+          <span class="tf-prestige-label">Former CEOs in the Room</span>
         </div>
-        <div class="headshot-grid">
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/tim-connors.jpg" alt="Tim Connors">
-            <div class="headshot-card-body">
-              <h3 class="h3">Tim Connors</h3>
-              <p>Forbes Midas List Venture Capitalist</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/mike-kaufmann.jpg" alt="Mike Kaufmann">
-            <div class="headshot-card-body">
-              <h3 class="h3">Mike Kaufmann</h3>
-              <p>Former CEO at Cardinal Health</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/pascal-finette.jpg" alt="Pascal Finette">
-            <div class="headshot-card-body">
-              <h3 class="h3">Pascal Finette</h3>
-              <p>Founder and accelerator builder</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/briana-evigan.jpg" alt="Briana Evigan">
-            <div class="headshot-card-body">
-              <h3 class="h3">Briana Evigan</h3>
-              <p>Actor and leading actress of Step Up 2 and Step Up 5</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/alex-frommeyer.jpg" alt="Alex Frommeyer">
-            <div class="headshot-card-body">
-              <h3 class="h3">Alex Frommeyer</h3>
-              <p>Founder of Beam Benefits</p>
-            </div>
-          </article>
-          <article class="card headshot-card">
-            <img src="../assets/images/titans/david-weekly.jpg" alt="David Weekly">
-            <div class="headshot-card-body">
-              <h3 class="h3">David Weekly</h3>
-              <p>Product executive and founder</p>
-            </div>
-          </article>
+        <div class="tf-prestige-item tf-reveal">
+          <span class="tf-prestige-value">Midas List</span>
+          <span class="tf-prestige-label">Venture Capitalists</span>
         </div>
-      </section>
+        <div class="tf-prestige-item tf-reveal">
+          <span class="tf-prestige-value">Hall of Fame</span>
+          <span class="tf-prestige-label">Athletes &amp; Legends</span>
+        </div>
+        <div class="tf-prestige-item tf-reveal">
+          <span class="tf-prestige-value">$200B+</span>
+          <span class="tf-prestige-label">Combined Enterprise Value</span>
+        </div>
+      </div>
+    </section>
 
-      <section class="card stack">
-        <h2 class="h3">A small selection of previous and/or frequent guests include:</h2>
+    <!-- ════ PREVIOUS EVENT STATS ════ -->
+    <section class="tf-section" style="padding-top: 2.5rem;">
+      <div class="tf-prev-event-label tf-reveal"><span>Previous Event</span></div>
+      <div class="tf-stats tf-stagger">
+        <div class="tf-stat tf-reveal">
+          <span class="tf-stat-number">192</span>
+          <span class="tf-stat-label">Registered Titans</span>
+        </div>
+        <div class="tf-stat tf-reveal">
+          <span class="tf-stat-number">71</span>
+          <span class="tf-stat-label">Domain Experts</span>
+        </div>
+        <div class="tf-stat tf-reveal">
+          <span class="tf-stat-number">32</span>
+          <span class="tf-stat-label">Curated Topics</span>
+        </div>
+        <div class="tf-stat tf-reveal">
+          <span class="tf-stat-number">3</span>
+          <span class="tf-stat-label">Living Legends</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ FORMAT ════ -->
+    <section class="tf-section">
+      <div class="tf-section-header tf-reveal">
+        <span class="tf-eyebrow">The Experience</span>
+        <h2>Four Hours. Three Modules. Twice a Year.</h2>
+        <p>A half-day virtual summit designed with the precision of a private dinner. Every minute intentional, every conversation curated. Next event: <strong style="color: var(--tf-gold-bright);">March 12, 2026</strong>.</p>
+      </div>
+      <div class="tf-agenda tf-stagger">
+        <div class="tf-agenda-item tf-reveal">
+          <span class="tf-agenda-time">Module 1</span>
+          <h3>Living Legends Sessions</h3>
+          <p>Intimate sessions with household names — Hall of Famers, elite authors, brand-name investors — sharing what they'd never say on stage.</p>
+        </div>
+        <div class="tf-agenda-item tf-reveal">
+          <span class="tf-agenda-time">Module 2</span>
+          <h3>Fireside Roundtables</h3>
+          <p>The core of the Forum. Choose your topic room led by domain experts for the fireside breakout conversations you wish happened at every conference.</p>
+        </div>
+        <div class="tf-agenda-item tf-reveal">
+          <span class="tf-agenda-time">Module 3</span>
+          <h3>Reciprocity Circles</h3>
+          <p>Everyone gives, so everyone gets. Share your biggest goals and help each other. The most valuable networking format we've ever discovered.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ DIVIDER ════ -->
+    <div class="tf-divider"><span>◆</span></div>
+
+    <!-- ════ WHO BELONGS ════ -->
+    <section class="tf-section">
+      <div class="tf-section-header tf-reveal">
+        <span class="tf-eyebrow">The Room</span>
+        <h2>Leaders Who Shape Industries</h2>
+      </div>
+      <div class="tf-categories tf-stagger">
+        <div class="tf-category tf-reveal">
+          <h3>Investors</h3>
+          <p>Midas List VCs · Family Office Principals · Fund LPs</p>
+        </div>
+        <div class="tf-category tf-reveal">
+          <h3>Operators</h3>
+          <p>C-Suite at $1B+ enterprises · Fortune 500 executives · Board members</p>
+        </div>
+        <div class="tf-category tf-reveal">
+          <h3>Technologists</h3>
+          <p>Founders of well-financed or large-exit companies · Tech luminaries</p>
+        </div>
+        <div class="tf-category tf-reveal">
+          <h3>Icons</h3>
+          <p>TED Speakers · Grammy/Emmy/Tony winners · World-class athletes · Super connectors</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════ DIVIDER ════ -->
+    <div class="tf-divider"><span>◆</span></div>
+
+    <!-- ════ LIVING LEGENDS ════ -->
+    <section class="tf-section">
+      <div class="tf-section-header tf-reveal">
+        <span class="tf-eyebrow">Living Legends</span>
+        <h2>Names That Need No Introduction</h2>
+        <p>At select events, we open with a spotlight on someone whose reputation transcends any single industry.</p>
+      </div>
+      <div class="tf-people-grid tf-stagger">
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/rick-barry.jpg" alt="Rick Barry" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Rick Barry</h3>
+            <p>NBA Hall of Fame · Top 50 player in history · Finals MVP</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/aloe-blacc.jpg" alt="Aloe Blacc" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Aloe Blacc</h3>
+            <p>Diamond Certified Musician · Vocals on “Wake Me Up” and “I’m the Man”</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/jason-feifer.webp" alt="Jason Feifer" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Jason Feifer</h3>
+            <p>Editor in Chief, Entrepreneur</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ════ PULL QUOTE ════ -->
+    <div class="tf-quote tf-reveal">
+      <blockquote>When you speak at an event, the best part is meeting the other speakers. So we built an event where every single person in the room is that caliber.</blockquote>
+      <cite>— The founding idea behind Titans' Forum</cite>
+    </div>
+
+    <!-- ════ DIVIDER ════ -->
+    <div class="tf-divider"><span>◆</span></div>
+
+    <!-- ════ TITANS GALLERY ════ -->
+    <section class="tf-section">
+      <div class="tf-section-header tf-reveal">
+        <span class="tf-eyebrow">Past Guests</span>
+        <h2>A Glimpse of the Room</h2>
+        <p>Founders, Fortune 500 CEOs, investors, and cultural icons who have joined the conversation.</p>
+      </div>
+      <div class="tf-people-grid tf-stagger">
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/tim-connors.jpg" alt="Tim Connors" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Tim Connors</h3>
+            <p>4-time Forbes Midas List Venture Capitalist · Six $BN exits and counting</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/mike-kaufmann.jpg" alt="Mike Kaufmann" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Mike Kaufmann</h3>
+            <p>Former CEO @ Cardinal Health, a Fortune 15 company with $180B in revenue</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/pascal-finette.jpg" alt="Pascal Finette" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Pascal Finette</h3>
+            <p>Founder of Mozilla’s and Singularity University’s startup accelerators</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/briana-evigan.jpg" alt="Briana Evigan" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Briana Evigan</h3>
+            <p>Movie star and leading actress of “Step Up 2” and “Step Up 5”</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/alex-frommeyer.png" alt="Alex Frommeyer" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Alex Frommeyer</h3>
+            <p>CEO, Stack Health · Former CEO, Beam Benefits ($200M+ raised)</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/david-weekly.jpg" alt="David Weekly" loading="lazy">
+          <div class="tf-person-info">
+            <h3>David Weekly</h3>
+            <p>Founder, Network Weather · Former VP, Capital One Tech Lab</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/adam-hanft.jpg" alt="Adam Hanft" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Adam Hanft</h3>
+            <p>LP, angel investor, and board director for 1-800-Flowers and Scotts Miracle-Gro</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/alex-bangash.jpg" alt="Alex Bangash" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Alex Bangash</h3>
+            <p>Fund of funds LP · Returned &gt; 50x on a fund · Anchored the first SaaS fund in 2005</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/phillip-ulrich.jpg" alt="Phillip Ulrich" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Phillip Ulrich</h3>
+            <p>Chief HR Officer at American Electric Power (Fortune 250)</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/paul-willard.jpg" alt="Paul Willard" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Paul Willard</h3>
+            <p>Robots-as-a-service venture capitalist · Formerly CMO at Atlassian, Practice Fusion, and Coupons.com</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/bala-sathyanarayanan.png" alt="Bala Sathyanarayanan" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Bala Sathyanarayanan</h3>
+            <p>Chief HR Officer at Greif (Fortune 500)</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/coley-obrien.jpg" alt="Coley O'Brien" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Coley O'Brien</h3>
+            <p>Chief People Officer at Wendy’s</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/brandt-kucharski.jpg" alt="Brandt Kucharski" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Brandt Kucharski</h3>
+            <p>Early employee and executive team member at Grubhub</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/greg-schultz.jpeg" alt="Greg Schultz" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Greg Schultz</h3>
+            <p>General Election Strategist/Senior Advisor, Biden for President (2020)</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/david-puckett.jpg" alt="David Puckett" loading="lazy">
+          <div class="tf-person-info">
+            <h3>David Puckett</h3>
+            <p>Drummer for We Came As Romans</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/dan-kinsella.jpg" alt="Dan Kinsella" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Dan Kinsella</h3>
+            <p>Executive &amp; Investor</p>
+          </div>
+        </article>
+        <article class="tf-person tf-reveal">
+          <img src="../assets/images/titans/kathleen-lauster.jpg" alt="Kathleen Lauster" loading="lazy">
+          <div class="tf-person-info">
+            <h3>Kathleen Lauster</h3>
+            <p>Executive &amp; Leader</p>
+          </div>
+        </article>
+      </div>
+      <div class="card stack tf-reveal" style="max-width: 960px; margin: 2.5rem auto 0;">
+        <h3 class="h3">Also in the room</h3>
         <ul class="list-clean">
-          <li>Rick Barry, NBA Hall of Fame, top 50 player in history, Finals MVP, only person to win scoring titles in the NBA, ABA, and NCAA</li>
-          <li>Tim Connors, 4-time Forbes Midas List Venture Capitalist, six $BN exits and counting</li>
-          <li>Mike Kaufmann, former CEO @ Cardinal Health (Fortune 15 company with $180B in revenue)</li>
           <li>RJ Bucaria, $1.5B entertainment fund GP. Funded “Everyone from Garth Brooks to Metallica”.</li>
-          <li>Phillip Ulrich, Chief HR Officer at American Electric Power (Fortune 250)</li>
-          <li>Paul Willard, robots-as-a-service venture capitalist. Previously CMO at Atlassian, Practice Fusion, and Coupons.com</li>
-          <li>Bala Sathyanarayanan, Chief HR Officer at Grief (Fortune 500)</li>
-          <li>Alex Frommeyer, Beam Benefits founder, raised over $200M</li>
-          <li>Adam Hanft, LP, angel investor, board of directors for 1800 Flowers and Scotts MiracleGro</li>
-          <li>Coley O’Brien, Chief People Officer at Wendy’s</li>
           <li>Stephen Lamm, producer of Not Even Bones, “The Best Comic of 2019” which obtained 100M views per comic.</li>
-          <li>Diane Chime, Chief of Capital Markets for Ohio</li>
-          <li>Alex Bangash, fund of funds LP, returned &gt; 50x on a fund, anchored the first SaaS fund in 2005.</li>
-          <li>Greg Schultz, General Election Strategist/Senior Advisor, Biden for President (2020)</li>
-          <li>Brandt Kucharski, Early employee and executive team at Grubhub</li>
-          <li>Briana Evigan, movie star and leading actress of “Step Up 2” and “Step Up 5”</li>
-          <li>David Weekly, VP head of Capital One's tech lab, “The Lab”.</li>
-          <li>Pascal Finette, founder of both Mozilla’s and Singularity University’s startup accelerators</li>
+          <li>Diane Chime, Chief of Capital Markets for Ohio.</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <section class="card stack">
-        <h2 class="h3">How to join the Forum</h2>
-        <p>The Forum is by referral invites only.</p>
-        <p>If you’re on this page, you probably know Garrett or one of the core members already. So, ask them to get on the list.</p>
-      </section>
+    <!-- ════ DIVIDER ════ -->
+    <div class="tf-divider"><span>◆</span></div>
 
-      <section class="card stack">
-        <h2 class="h3">Example Topics</h2>
-        <ul class="list-clean">
-          <li>“There's a new administration: Politics, Governance, and the effects on the tech industry?”</li>
-          <li>“The great ‘onshoring’ of manufacturing. Fad or the future and what does the next 10 years hold?”</li>
-          <li>“How technology in ‘boring companies’ can create ridiculous returns, today.”</li>
-        </ul>
-      </section>
-    </main>
+    <!-- ════ TOPICS ════ -->
+    <section class="tf-section">
+      <div class="tf-section-header tf-reveal">
+        <span class="tf-eyebrow">Conversations</span>
+        <h2>The Topics That Move Markets</h2>
+      </div>
+      <div class="tf-topics tf-stagger">
+        <div class="tf-topic tf-reveal">"There's a new administration: Politics, Governance, and the effects on the tech industry?"</div>
+        <div class="tf-topic tf-reveal">"The great 'onshoring' of manufacturing. Fad or the future — and what does the next 10 years hold?"</div>
+        <div class="tf-topic tf-reveal">"How technology in 'boring companies' can create ridiculous returns, today."</div>
+      </div>
+    </section>
+
+    <!-- ════ DIVIDER ════ -->
+    <div class="tf-divider"><span>◆</span></div>
+
+    <!-- ════ CLOSER / HOW TO JOIN ════ -->
+    <section class="tf-closer tf-reveal">
+      <span class="tf-eyebrow" style="display:block; margin-bottom:1rem;">Access</span>
+      <h2>The Forum Is by Invitation Only</h2>
+      <p>If you've reached this page, you likely know Garrett or one of the core members. Speak with them to secure your place at the table.</p>
+    </section>
+
+    <div style="padding-bottom: 4rem;"></div>
+
   </div>
+
+  <script>
+    /* ── Intersection Observer for scroll reveals ── */
+    (function () {
+      const els = document.querySelectorAll('.tf-reveal');
+      if (!els.length) return;
+
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+      els.forEach(function (el) { observer.observe(el); });
+    })();
+  </script>
 </body>
 </html>
